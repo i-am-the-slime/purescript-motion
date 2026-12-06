@@ -97,8 +97,10 @@ type Animate =
 type Initial =
   Boolean |+| CSS |+| VariantLabel |+| Array VariantLabel |+| Undefined
 
+-- | `true` animates position and size; `"position"` only the position, so content never stretches
+-- | while its box changes size; `"size"` only the size.
 type Layout =
-  Boolean |+| Undefined
+  Boolean |+| String |+| Undefined
 
 type Variants =
   CSS |+| Undefined
