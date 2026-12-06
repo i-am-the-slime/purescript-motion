@@ -11,3 +11,6 @@ export const lazyMotionImpl = mkComponent(LazyMotion)
 // domAnimation is the tree-shaken animation subset (no layout/drag), imported
 // statically so it needs no async round-trip.
 export { domAnimation } from "motion/react"
+
+// domMax adds layout animations and drag to domAnimation.
+export { domMax } from "motion/react"

@@ -1,6 +1,7 @@
 module Motion.Lazy
   ( lazyMotion
   , domAnimation
+  , domMax
   ) where
 
 import Foreign (Foreign)
@@ -27,6 +28,9 @@ lazyMotion = lazyMotionImpl
 -- Feature bundle for `lazyMotion`'s `features`: `domAnimation` is the light set
 -- — animations, variants, exit, whileInView (no layout/drag) — imported
 -- statically so it pairs with the `m` components with no async round-trip.
--- (domMax — layout + drag — is intentionally omitted: a dynamic import of it
--- pulls the whole framer bundle into an async chunk even when unused.)
 foreign import domAnimation ∷ Foreign
+
+-- The full feature set: `domAnimation` plus layout animations (`layout`, shared
+-- `layoutId` transitions) and drag. Imported statically, so it is in the eager
+-- bundle of whoever imports it; take it only when an app needs layout or drag.
+foreign import domMax ∷ Foreign
